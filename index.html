@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EL098 Platform - ENG. Ahmed Mohamed El Shiny</title>
+  <style>
+    :root {
+      --bg: #070d19;
+      --card: #101b33;
+      --gold: #f0c457;
+      --gold-soft: rgba(240, 196, 87, 0.16);
+      --text: #f4f6fb;
+      --muted: #b2bfd9;
+      --ok: #2ecc71;
+    }
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
+    body {
+      margin: 0;
+      background: radial-gradient(circle at top, #15284c, var(--bg) 65%);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 20px;
+    }
+    .wrap { max-width: 780px; margin: 0 auto; }
+    .hero {
+      background: var(--card);
+      border: 1px solid rgba(240, 196, 87, 0.45);
+      border-radius: 16px;
+      padding: 22px;
+      margin-bottom: 16px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+    }
+    .badge {
+      display: inline-block;
+      background: var(--gold-soft);
+      color: var(--gold);
+      border: 1px solid rgba(240, 196, 87, 0.4);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+    h1 { margin: 10px 0 6px; color: var(--gold); font-size: 26px; }
+    .sub { color: var(--muted); margin: 0; font-size: 14px; }
+    .card {
+      background: var(--card);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 14px;
+      padding: 18px;
+      margin-bottom: 14px;
+    }
+    .q { margin-bottom: 14px; }
+    .q p { margin: 0 0 8px; font-weight: 600; }
+    label {
+      display: block;
+      padding: 8px 10px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.03);
+      margin-bottom: 6px;
+      cursor: pointer;
+    }
+    button {
+      background: var(--gold);
+      color: #0b1220;
+      border: none;
+      border-radius: 10px;
+      padding: 11px 18px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    button.secondary {
+      background: transparent;
+      color: var(--gold);
+      border: 1px solid var(--gold);
+      margin-right: 8px;
+    }
+    .result { margin-top: 12px; color: var(--ok); font-weight: 700; }
+    .admin-box { display: none; margin-top: 12px; }
+    input {
+      padding: 9px 12px;
+      border-radius: 8px;
+      border: 1px solid rgba(240, 196, 87, 0.4);
+      background: #0a1222;
+      color: var(--text);
+    }
+    table { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 13px; }
+    th, td { border: 1px solid rgba(255, 255, 255, 0.12); padding: 8px; text-align: center; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="hero">
+      <span class="badge">AOU • EL098</span>
+      <h1>ENG. Ahmed Mohamed El Shiny</h1>
+      <p class="sub">منصة تدريبية لطلاب EL098 — متابعة مجهولة للنتائج والزيارات</p>
+    </div>
+
+    <div class="card">
+      <h3>اختبار سريع (EL098)</h3>
+      <form id="quizForm">
+        <div class="q">
+          <p>1. She ___ to university every day.</p>
+          <label><input type="radio" name="q1" value="1" required /> goes</label>
+          <label><input type="radio" name="q1" value="0" /> go</label>
+        </div>
+        <div class="q">
+          <p>2. Choose the correct synonym for "rapid":</p>
+          <label><input type="radio" name="q2" value="1" required /> fast</label>
+          <label><input type="radio" name="q2" value="0" /> slow</label>
+        </div>
+        <button type="submit">إرسال النتيجة</button>
+      </form>
+      <div id="resultMsg" class="result"></div>
+    </div>
+
+    <div class="card">
+      <h3>Admin Dashboard</h3>
+      <input type="password" id="adminPass" placeholder="أدخل كلمة المرور" />
+      <button type="button" onclick="openAdmin()">دخول</button>
+      <button type="button" class="secondary" onclick="exportCSV()">تصدير CSV</button>
+      <div id="adminBox" class="admin-box">
+        <p>إجمالي الزيارات (على هذا الجهاز): <strong id="visitsCount">0</strong></p>
+        <table>
+          <thead><tr><th>#</th><th>الدرجة</th><th>الوقت</th></tr></thead>
+          <tbody id="scoresBody"></tbody>
+        </table>
